@@ -1,0 +1,859 @@
+/**
+ * MediTrack - Luxury Signature Black & Gold Design System
+ * Single User Medicine Reminder System
+ */
+
+:root {
+    /* Signature Black Palette */
+    --black-deep: #08080a;
+    --black-body: #0d0d12;
+    --black-surface: #14141c;
+    --black-card: #171722;
+    --black-card-hover: #1e1e2c;
+    --black-sidebar: #0f0f15;
+    --black-elevated: #222230;
+
+    /* Signature Metallic Gold Palette */
+    --gold-primary: #d4af37;
+    --gold-light: #f5d77f;
+    --gold-bright: #ffd700;
+    --gold-dark: #996515;
+    --gold-subtle: rgba(212, 175, 55, 0.12);
+    --gold-subtle-hover: rgba(212, 175, 55, 0.2);
+    --gold-border: rgba(212, 175, 55, 0.28);
+    --gold-border-strong: rgba(212, 175, 55, 0.55);
+    --gold-gradient: linear-gradient(135deg, #f7df94 0%, #d4af37 50%, #9e7019 100%);
+    --gold-gradient-soft: linear-gradient(135deg, rgba(212, 175, 55, 0.18) 0%, rgba(153, 101, 21, 0.08) 100%);
+    --gold-glow: 0 0 25px rgba(212, 175, 55, 0.22);
+    --gold-glow-strong: 0 4px 20px rgba(212, 175, 55, 0.35);
+
+    /* Text & Neutral Contrasts */
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-gold: #e5c053;
+    --border-dark: #272738;
+    --border-gold: var(--gold-border);
+
+    /* Healthcare Accent Colors (Adapted for Dark Gold Aesthetic) */
+    --success: #10b981;
+    --success-subtle: rgba(16, 185, 129, 0.14);
+    --success-border: rgba(16, 185, 129, 0.3);
+    --warning: #f59e0b;
+    --warning-subtle: rgba(245, 158, 11, 0.14);
+    --warning-border: rgba(245, 158, 11, 0.3);
+    --danger: #f43f5e;
+    --danger-subtle: rgba(244, 63, 94, 0.14);
+    --danger-border: rgba(244, 63, 94, 0.3);
+    --info: #38bdf8;
+    --info-subtle: rgba(56, 189, 248, 0.14);
+    --info-border: rgba(56, 189, 248, 0.3);
+
+    /* Layout metrics */
+    --sidebar-width: 270px;
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --shadow-gold: 0 6px 20px rgba(212, 175, 55, 0.25);
+}
+
+/* =============================================
+   Base & Typography
+============================================= */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--black-body);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+a {
+    color: var(--gold-light);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--gold-bright);
+}
+
+/* Gold Text Utilities */
+.text-gold {
+    color: var(--gold-light) !important;
+}
+
+.text-gold-gradient {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Override Bootstrap Text Dark for Luxury Dark Mode */
+.text-dark {
+    color: var(--text-primary) !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* =============================================
+   App Shell Layout (Sidebar + Main Content)
+============================================= */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--black-body);
+}
+
+.app-sidebar {
+    width: var(--sidebar-width);
+    background: var(--black-sidebar);
+    border-right: 1px solid var(--gold-border);
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar-brand {
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    border-bottom: 1px solid var(--gold-border);
+    text-decoration: none;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--gold-gradient);
+    color: var(--black-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: var(--gold-glow);
+    font-weight: 800;
+}
+
+.brand-text h1 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.brand-text p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 0;
+    font-weight: 500;
+}
+
+.sidebar-menu {
+    padding: 1.25rem 0.75rem;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.nav-section-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--gold-dark);
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.35rem;
+}
+
+.nav-link-custom {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 1rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 0.925rem;
+    transition: var(--transition);
+    margin-bottom: 0.35rem;
+    position: relative;
+    border: 1px solid transparent;
+}
+
+.nav-link-custom i {
+    font-size: 1.15rem;
+    width: 22px;
+    text-align: center;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.nav-link-custom:hover {
+    background-color: var(--gold-subtle);
+    color: var(--gold-light);
+    border-color: rgba(212, 175, 55, 0.2);
+}
+
+.nav-link-custom:hover i {
+    color: var(--gold-light);
+}
+
+.nav-link-custom.active {
+    background: var(--gold-gradient-soft);
+    color: var(--gold-light);
+    font-weight: 700;
+    border-color: var(--gold-border);
+    box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.1);
+}
+
+.nav-link-custom.active i {
+    color: var(--gold-light);
+}
+
+.nav-link-custom.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3.5px;
+    background: var(--gold-gradient);
+    border-radius: 0 4px 4px 0;
+    box-shadow: var(--gold-glow);
+}
+
+.sidebar-footer {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--gold-border);
+    background: rgba(8, 8, 10, 0.8);
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 1030;
+    backdrop-filter: blur(5px);
+}
+
+/* Main Container */
+.app-main {
+    margin-left: var(--sidebar-width);
+    flex-grow: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - var(--sidebar-width));
+    background-color: var(--black-body);
+}
+
+.app-topbar {
+    background: rgba(15, 15, 21, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gold-border);
+    padding: 0.95rem 1.75rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.content-container {
+    padding: 2rem 1.75rem;
+    flex-grow: 1;
+}
+
+/* =============================================
+   Card Styles & UI Components (Luxe Dark & Gold)
+============================================= */
+.card-custom {
+    background: var(--black-card);
+    border: 1px solid var(--border-dark);
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+    overflow: hidden;
+    position: relative;
+}
+
+.card-custom:hover {
+    border-color: var(--gold-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.12);
+}
+
+.stat-card {
+    border-radius: 18px;
+    background: var(--black-card);
+    border: 1px solid var(--border-dark);
+    padding: 1.25rem 1.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: var(--shadow-card);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold-border);
+    box-shadow: var(--shadow-card), 0 0 16px rgba(212, 175, 55, 0.15);
+}
+
+.stat-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.stat-number {
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-top: 0.25rem;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* Subdued background styles adapted for dark mode */
+.bg-light {
+    background-color: var(--black-surface) !important;
+    border-color: var(--border-dark) !important;
+    color: var(--text-primary) !important;
+}
+
+.bg-white {
+    background-color: var(--black-card) !important;
+    color: var(--text-primary) !important;
+}
+
+.border {
+    border-color: var(--border-dark) !important;
+}
+
+/* Gold hero & highlight banners */
+.banner-gold-luxury {
+    background: linear-gradient(135deg, #181510 0%, #241d13 50%, #15130f 100%) !important;
+    border: 1px solid var(--gold-border-strong) !important;
+    box-shadow: var(--shadow-card), var(--gold-glow);
+}
+
+/* Status Badges */
+.badge-status {
+    padding: 0.35rem 0.75rem;
+    font-weight: 600;
+    font-size: 0.785rem;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.badge-status.status-taken {
+    background-color: var(--success-subtle);
+    color: #34d399;
+    border: 1px solid var(--success-border);
+}
+
+.badge-status.status-missed {
+    background-color: var(--danger-subtle);
+    color: #fb7185;
+    border: 1px solid var(--danger-border);
+}
+
+.badge-status.status-pending {
+    background-color: var(--warning-subtle);
+    color: #fbbf24;
+    border: 1px solid var(--warning-border);
+}
+
+.badge-type {
+    background: var(--black-elevated);
+    color: var(--gold-light);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+}
+
+/* Subtle badge tones */
+.bg-primary-subtle {
+    background-color: var(--gold-subtle) !important;
+    color: var(--gold-light) !important;
+    border: 1px solid var(--gold-border) !important;
+}
+
+.text-primary {
+    color: var(--gold-light) !important;
+}
+
+.bg-success-subtle {
+    background-color: var(--success-subtle) !important;
+    color: #34d399 !important;
+    border: 1px solid var(--success-border) !important;
+}
+
+.bg-danger-subtle {
+    background-color: var(--danger-subtle) !important;
+    color: #fb7185 !important;
+    border: 1px solid var(--danger-border) !important;
+}
+
+.bg-warning-subtle {
+    background-color: var(--warning-subtle) !important;
+    color: #fbbf24 !important;
+    border: 1px solid var(--warning-border) !important;
+}
+
+.bg-info-subtle {
+    background-color: var(--info-subtle) !important;
+    color: #38bdf8 !important;
+    border: 1px solid var(--info-border) !important;
+}
+
+.bg-secondary-subtle {
+    background-color: rgba(148, 163, 184, 0.12) !important;
+    color: #cbd5e1 !important;
+    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+}
+
+/* Timeline & Schedule Items */
+.dose-item-card {
+    border-radius: 14px;
+    border: 1px solid var(--border-dark);
+    background: var(--black-surface);
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 0.85rem;
+    transition: var(--transition);
+}
+
+.dose-item-card:hover {
+    border-color: var(--gold-border);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.dose-item-card.is-taken {
+    border-left: 4px solid var(--success);
+    background: rgba(16, 185, 129, 0.04);
+}
+
+.dose-item-card.is-missed {
+    border-left: 4px solid var(--danger);
+    background: rgba(244, 63, 94, 0.04);
+}
+
+.dose-item-card.is-pending {
+    border-left: 4px solid var(--gold-primary);
+    background: rgba(212, 175, 55, 0.04);
+}
+
+/* Low Stock Banner */
+.banner-low-stock {
+    background: linear-gradient(135deg, #1f1a10 0%, #2a2012 100%);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Medicine Card (My Medicines page) */
+.medicine-grid-card {
+    border-radius: 18px;
+    border: 1px solid var(--border-dark);
+    background: var(--black-card);
+    padding: 1.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+    box-shadow: var(--shadow-card);
+}
+
+.medicine-grid-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card), 0 0 20px rgba(212, 175, 55, 0.18);
+    border-color: var(--gold-border);
+}
+
+.type-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    border: 1px solid var(--gold-border);
+}
+
+/* Time Badge Pills */
+.time-pill {
+    background: var(--black-elevated);
+    border: 1px solid var(--gold-border);
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* =============================================
+   Luxury Buttons (Gold Metallic & Dark)
+============================================= */
+.btn-primary {
+    background: var(--gold-gradient);
+    color: var(--black-deep) !important;
+    border: none;
+    font-weight: 700;
+    box-shadow: var(--gold-glow-strong);
+    transition: var(--transition);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background: linear-gradient(135deg, #ffe299 0%, #dfb841 50%, #b88522 100%);
+    color: var(--black-deep) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(212, 175, 55, 0.5);
+}
+
+.btn-outline-primary {
+    border: 1.5px solid var(--gold-primary);
+    color: var(--gold-light) !important;
+    background: transparent;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-outline-primary:hover {
+    background: var(--gold-gradient);
+    color: var(--black-deep) !important;
+    border-color: var(--gold-primary);
+    box-shadow: var(--gold-glow);
+}
+
+.btn-outline-secondary {
+    border-color: var(--border-dark);
+    color: var(--text-secondary);
+    background: transparent;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--black-elevated);
+    border-color: var(--gold-border);
+    color: var(--gold-light);
+}
+
+.btn-outline-dark {
+    border-color: var(--gold-border);
+    color: var(--gold-light);
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--gold-primary);
+    color: var(--black-deep);
+}
+
+.btn-light {
+    background: var(--black-elevated);
+    border: 1px solid var(--gold-border);
+    color: var(--gold-light);
+}
+
+.btn-light:hover {
+    background: var(--gold-subtle);
+    color: var(--gold-bright);
+}
+
+/* =============================================
+   Form Inputs & Selects (Signature Dark)
+============================================= */
+.form-label-custom {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+.form-control-custom, .form-select-custom, .form-control, .form-select {
+    background-color: var(--black-surface) !important;
+    border: 1.5px solid var(--border-dark) !important;
+    color: var(--text-primary) !important;
+    border-radius: 12px;
+    padding: 0.65rem 0.95rem;
+    font-size: 0.925rem;
+    transition: var(--transition);
+}
+
+.form-control-custom:focus, .form-select-custom:focus, .form-control:focus, .form-select:focus {
+    background-color: #171724 !important;
+    border-color: var(--gold-primary) !important;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25) !important;
+    outline: none;
+    color: #ffffff !important;
+}
+
+.input-group-text {
+    background-color: var(--black-elevated) !important;
+    border: 1.5px solid var(--border-dark) !important;
+    color: var(--gold-light) !important;
+}
+
+/* Modals & Dropdowns */
+.modal-content {
+    background: var(--black-card) !important;
+    border: 1px solid var(--gold-border-strong) !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), var(--gold-glow) !important;
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--gold-border) !important;
+}
+
+.modal-header.bg-primary {
+    background: linear-gradient(135deg, #1b160e 0%, #2b2112 100%) !important;
+    color: var(--gold-light) !important;
+    border-bottom: 1px solid var(--gold-border) !important;
+}
+
+.modal-header.bg-info {
+    background: linear-gradient(135deg, #121c24 0%, #172733 100%) !important;
+    color: #38bdf8 !important;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.3) !important;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-dark) !important;
+    background: var(--black-sidebar) !important;
+}
+
+.dropdown-menu {
+    background: var(--black-card) !important;
+    border: 1px solid var(--gold-border) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7) !important;
+}
+
+.dropdown-item {
+    color: var(--text-secondary) !important;
+}
+
+.dropdown-item:hover {
+    background-color: var(--gold-subtle) !important;
+    color: var(--gold-light) !important;
+}
+
+/* Tables */
+.table {
+    color: var(--text-primary) !important;
+    border-color: var(--border-dark) !important;
+}
+
+.table-hover > tbody > tr:hover > * {
+    background-color: rgba(212, 175, 55, 0.05) !important;
+    color: var(--text-primary) !important;
+}
+
+.table-light, thead.table-light th {
+    background-color: var(--black-sidebar) !important;
+    color: var(--gold-light) !important;
+    border-bottom: 1px solid var(--gold-border) !important;
+}
+
+td, th {
+    border-color: var(--border-dark) !important;
+}
+
+/* Progress Bars */
+.progress {
+    background-color: var(--black-elevated);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar.bg-primary, .progress-bar.bg-success {
+    background: var(--gold-gradient) !important;
+    box-shadow: var(--gold-glow);
+}
+
+/* Empty State */
+.empty-state-box {
+    text-align: center;
+    padding: 3.5rem 1.5rem;
+    background: var(--black-card);
+}
+
+.empty-state-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--gold-subtle);
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.25rem;
+    margin: 0 auto 1.25rem;
+    border: 1px solid var(--gold-border);
+}
+
+/* Toast Container */
+.toast {
+    background: var(--black-card) !important;
+    border: 1px solid var(--gold-border) !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), var(--gold-glow);
+}
+
+/* Footer */
+.app-footer {
+    border-top: 1px solid var(--border-dark);
+    background: var(--black-sidebar);
+    padding: 1.25rem 1.75rem;
+    font-size: 0.825rem;
+    color: var(--text-muted);
+}
+
+/* Mobile Responsive & Bottom Nav */
+.mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: var(--black-sidebar);
+    border-top: 1px solid var(--gold-border);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.6);
+    z-index: 1030;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.4rem;
+    width: 20%;
+    position: relative;
+    transition: var(--transition);
+}
+
+.bottom-nav-item i {
+    font-size: 1.25rem;
+    margin-bottom: 2px;
+}
+
+.bottom-nav-item.active {
+    color: var(--gold-light);
+}
+
+.bottom-nav-item.active i {
+    color: var(--gold-light);
+    text-shadow: var(--gold-glow);
+}
+
+.btn-install-pwa {
+    background: var(--gold-gradient);
+    color: var(--black-deep) !important;
+    border: none;
+    font-weight: 700;
+    box-shadow: var(--gold-glow-strong);
+    transition: var(--transition);
+}
+
+.btn-install-pwa:hover {
+    background: linear-gradient(135deg, #ffe299 0%, #dfb841 50%, #b88522 100%);
+    color: var(--black-deep) !important;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .app-sidebar.active {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    .app-main {
+        margin-left: 0;
+        width: 100%;
+        padding-bottom: 72px;
+    }
+
+    .content-container {
+        padding: 1.25rem 1rem;
+    }
+
+    .app-topbar {
+        padding: 0.75rem 1rem;
+    }
+
+    .mobile-bottom-nav {
+        display: flex;
+    }
+}
+
+/* Standalone PWA Display Adjustments */
+@media all and (display-mode: standalone) {
+    body {
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+    }
+
+    .btn-install-pwa {
+        display: none !important;
+    }
+}
